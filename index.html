@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zenvro AI Calling CRM</title>
+
+
+    <!-- ==================================================
+         CSS
+    ================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     SIDEBAR
+====================================================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-box">
+            Z
+        </div>
+
+        <div>
+
+            <h2>Zenvro</h2>
+
+            <p>AI Calling CRM</p>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="#dashboard" class="nav-item active">
+
+            <span>▣</span>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="#clients" class="nav-item">
+
+            <span>◉</span>
+
+            Clients
+
+        </a>
+
+
+        <a href="#calls" class="nav-item">
+
+            <span>☎</span>
+
+            Calls
+
+        </a>
+
+
+        <a href="#followups" class="nav-item">
+
+            <span>↻</span>
+
+            Follow-ups
+
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <div class="agent-status">
+
+            <span class="status-dot"></span>
+
+            <div>
+
+                <strong>AI Agent</strong>
+
+                <small>Ready to call</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ======================================================
+     MAIN CONTENT
+====================================================== -->
+
+<div class="main-content">
+
+
+<!-- ======================================================
+     TOP BAR
+====================================================== -->
+
+<header class="topbar" id="dashboard">
+
+    <div>
+
+        <h1>CRM Dashboard</h1>
+
+        <p>
+            Manage clients and AI-powered calls
+        </p>
+
+    </div>
+
+
+    <div class="topbar-right">
+
+        <span class="live-status">
+
+            <span class="status-dot"></span>
+
+            System Online
+
+        </span>
+
+
+        <button
+            type="button"
+            class="refresh-btn"
+            onclick="location.reload()"
+        >
+            ↻ Refresh
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ======================================================
+     DASHBOARD STATISTICS
+====================================================== -->
+
+<section class="stats-grid">
+
+
+    <!-- TOTAL CLIENTS -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            👥
+        </div>
+
+        <div>
+
+            <p>Total Clients</p>
+
+            <h2>
+                {{ total_clients }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CONTACTED -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ☎
+        </div>
+
+        <div>
+
+            <p>Contacted</p>
+
+            <h2>
+                {{ contacted_clients }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PENDING -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ⏳
+        </div>
+
+        <div>
+
+            <p>Pending</p>
+
+            <h2>
+                {{ pending_clients }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- INTERESTED -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ⭐
+        </div>
+
+        <div>
+
+            <p>Interested</p>
+
+            <h2>
+                {{ interested_clients }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     MESSAGE BOX
+====================================================== -->
+
+<div
+    id="messageBox"
+    class="message"
+    style="display: none;"
+>
+</div>
+
+
+
+<!-- ======================================================
+     CLIENT MANAGEMENT
+====================================================== -->
+
+<section
+    id="clients"
+    class="client-section"
+>
+
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Client Management</h2>
+
+            <p>
+                Manage clients and start AI-powered calls
+            </p>
+
+        </div>
+
+
+        <div class="client-count">
+
+            {{ total_clients }} Clients
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         CLIENT TABLE
+    ================================================== -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Client</th>
+
+                    <th>Business</th>
+
+                    <th>Phone</th>
+
+                    <th>Requirement</th>
+
+                    <th>Status</th>
+
+                    <th>Proposal</th>
+
+                    <th>Form</th>
+
+                    <th>Follow-up</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+            {% if clients and clients|length > 0 %}
+
+
+                {% for client in clients %}
+
+
+                <tr>
+
+
+                    <!-- ID -->
+
+                    <td>
+
+                        {{ client.id }}
+
+                    </td>
+
+
+
+                    <!-- CLIENT NAME -->
+
+                    <td>
+
+                        <div class="client-name">
+
+                            <div class="avatar">
+
+                                {% if client.name %}
+
+                                    {{ client.name[0]|upper }}
+
+                                {% else %}
+
+                                    C
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+
+                                    {{ client.name }}
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+
+                    <!-- BUSINESS -->
+
+                    <td>
+
+                        {{ client.business }}
+
+                    </td>
+
+
+
+                    <!-- PHONE -->
+
+                    <td>
+
+                        {{ client.phone }}
+
+                    </td>
+
+
+
+                    <!-- REQUIREMENT -->
+
+                    <td>
+
+                        {{ client.requirement }}
+
+                    </td>
+
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% set client_status =
+                            client.status|string|lower|trim %}
+
+
+                        {% if client_status == "interested" %}
+
+                            <span class="badge badge-success">
+
+                                Interested
+
+                            </span>
+
+
+                        {% elif client_status in [
+                            "contacted",
+                            "follow-up",
+                            "follow up"
+                        ] %}
+
+                            <span class="badge badge-info">
+
+                                {{ client.status }}
+
+                            </span>
+
+
+                        {% elif client_status in [
+                            "pending",
+                            "new",
+                            "not contacted",
+                            ""
+                        ] %}
+
+                            <span class="badge badge-warning">
+
+                                {{ client.status or "Pending" }}
+
+                            </span>
+
+
+                        {% else %}
+
+                            <span class="badge badge-default">
+
+                                {{ client.status }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+
+                    <!-- PROPOSAL -->
+
+                    <td>
+
+                        {% set proposal =
+                            client.proposal_sent|string|lower|trim %}
+
+
+                        {% if proposal in [
+                            "yes",
+                            "true",
+                            "sent",
+                            "1"
+                        ] %}
+
+                            <span class="yes">
+
+                                ✓ Sent
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="no">
+
+                                — Not Sent
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+
+                    <!-- FORM -->
+
+                    <td>
+
+                        {% set form =
+                            client.form_sent|string|lower|trim %}
+
+
+                        {% if form in [
+                            "yes",
+                            "true",
+                            "sent",
+                            "1"
+                        ] %}
+
+                            <span class="yes">
+
+                                ✓ Sent
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="no">
+
+                                — Not Sent
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+
+                    <!-- FOLLOW UP -->
+
+                    <td>
+
+                        {{ client.follow_up }}
+
+                    </td>
+
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <div class="action-buttons">
+
+
+                            <!-- CALL BUTTON -->
+
+                            <button
+                                type="button"
+                                class="call-btn"
+                                id="call-btn-{{ client.id }}"
+                                onclick="makeClientCall('{{ client.id }}')"
+                            >
+
+                                <span>☎</span>
+
+                                Call
+
+                            </button>
+
+
+
+                            <!-- EDIT BUTTON -->
+
+                            <button
+                                type="button"
+                                class="edit-btn"
+                                onclick="editClient('{{ client.id }}')"
+                            >
+
+                                ✎
+
+                            </button>
+
+
+                        </div>
+
+                    </td>
+
+
+                </tr>
+
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+                <!-- NO CLIENTS -->
+
+                <tr>
+
+                    <td
+                        colspan="10"
+                        class="no-clients"
+                    >
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+                                👥
+                            </div>
+
+                            <h3>
+                                No Clients Found
+                            </h3>
+
+                            <p>
+                                There are currently no clients in your CRM.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+            {% endif %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     AI CALLING SECTION
+====================================================== -->
+
+<section
+    id="calls"
+    class="ai-section"
+>
+
+
+    <div class="ai-header">
+
+        <div class="ai-icon">
+            🤖
+        </div>
+
+
+        <div>
+
+            <h2>
+                AI Calling Agent
+            </h2>
+
+            <p>
+                Select a client above to start an AI-powered phone call.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="ai-info-grid">
+
+
+        <div class="info-box">
+
+            <span>
+                ☎
+            </span>
+
+            <div>
+
+                <strong>
+                    Automatic Calling
+                </strong>
+
+                <p>
+                    The AI agent connects to the client's phone through Twilio.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-box">
+
+            <span>
+                🤖
+            </span>
+
+            <div>
+
+                <strong>
+                    AI Conversation
+                </strong>
+
+                <p>
+                    The configured AI workflow can communicate with the client.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-box">
+
+            <span>
+                📋
+            </span>
+
+            <div>
+
+                <strong>
+                    CRM Updates
+                </strong>
+
+                <p>
+                    Client information can be updated after the call.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     FOLLOW-UP SECTION
+====================================================== -->
+
+<section
+    id="followups"
+    class="followup-section"
+>
+
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>
+                Follow-ups
+            </h2>
+
+            <p>
+                Client follow-up information
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="followup-list">
+
+
+        {% if clients and clients|length > 0 %}
+
+
+            {% for client in clients %}
+
+
+                {% if client.follow_up %}
+
+
+                <div class="followup-card">
+
+                    <div>
+
+                        <strong>
+                            {{ client.name }}
+                        </strong>
+
+                        <p>
+                            {{ client.business }}
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            {{ client.follow_up }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                {% endif %}
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <p>
+                No follow-ups available.
+            </p>
+
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <p>
+        © 2026 Zenvro Technology — AI Calling CRM
+    </p>
+
+    <p>
+        Powered by Flask + Twilio + AI
+    </p>
+
+</footer>
+
+
+</div>
+
+
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+
+</body>
+
+</html>

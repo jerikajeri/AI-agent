@@ -1,0 +1,6 @@
+
+Flask
+twilio
+openai
+python-dotenv
+pandas
